@@ -187,9 +187,18 @@ h3 {
   line-height: 1.08;
 }
 
-.hero h1 span,
+.hero h1 .typing-name,
 .section-heading h2 span {
   color: var(--blue);
+}
+
+.hero h1 .typing-title {
+  display: inline-block;
+  max-width: 0;
+  overflow: hidden;
+  border-right: 2px solid var(--blue);
+  white-space: nowrap;
+  animation: hero-typing 2.2s steps(13, end) forwards, hero-caret 800ms step-end 2.2s infinite;
 }
 
 .hero-description {
@@ -285,6 +294,7 @@ h3 {
   position: absolute;
   border: 1px solid rgba(78, 168, 245, 0.22);
   border-radius: 50%;
+  transition: border-color 300ms ease-out, box-shadow 300ms ease-out, transform 300ms ease-out;
 }
 
 .portrait-orbit-outer {
@@ -307,6 +317,7 @@ h3 {
   border-radius: 48% 48% 22px 22px;
   background: linear-gradient(145deg, #1d3852, #121a22 76%);
   box-shadow: 0 0 0 10px rgba(78, 168, 245, 0.06), 0 22px 65px rgba(0, 0, 0, 0.42);
+  transition: transform 300ms cubic-bezier(0.2, 0, 0, 1), border-color 300ms ease-out, box-shadow 300ms ease-out;
 }
 
 .portrait-frame::after {
@@ -322,6 +333,29 @@ h3 {
   object-fit: cover;
   object-position: center 38%;
   filter: saturate(0.78);
+  transition: transform 450ms cubic-bezier(0.2, 0, 0, 1), filter 450ms ease-out;
+}
+
+.hero-portrait:hover .portrait-frame {
+  transform: translateY(-5px) scale(1.02);
+  border-color: var(--blue-light);
+  box-shadow: 0 0 0 12px rgba(78, 168, 245, 0.12), 0 24px 70px rgba(0, 0, 0, 0.48);
+}
+
+.hero-portrait:hover .portrait-frame img {
+  transform: scale(1.06);
+  filter: saturate(1.05) brightness(1.04);
+}
+
+.hero-portrait:hover .portrait-orbit-outer {
+  transform: scale(1.035);
+  border-color: rgba(78, 168, 245, 0.5);
+  box-shadow: 0 0 30px rgba(78, 168, 245, 0.1);
+}
+
+.hero-portrait:hover .portrait-orbit-inner {
+  border-color: rgba(153, 203, 255, 0.55);
+  animation-duration: 18s;
 }
 
 .portrait-note {
@@ -336,6 +370,13 @@ h3 {
   border-radius: 12px;
   background: rgba(28, 32, 37, 0.95);
   box-shadow: 0 12px 35px rgba(0, 0, 0, 0.26);
+  transition: transform 300ms ease-out, border-color 300ms ease-out, box-shadow 300ms ease-out;
+}
+
+.hero-portrait:hover .portrait-note {
+  transform: translateY(-3px);
+  border-color: rgba(78, 168, 245, 0.38);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.34), 0 0 22px rgba(78, 168, 245, 0.1);
 }
 
 .note-icon,
@@ -398,7 +439,54 @@ h3 {
 }
 
 .about-section {
+  position: relative;
+  isolation: isolate;
   border-top: 1px solid rgba(192, 199, 210, 0.08);
+  background: radial-gradient(ellipse at 50% 42%, rgba(78, 168, 245, 0.065), transparent 68%);
+}
+
+.about-section .section-heading h2 {
+  width: fit-content;
+}
+
+.about-section .section-heading h2::after {
+  display: block;
+  width: 52px;
+  height: 3px;
+  margin-top: 12px;
+  transform: scaleX(0);
+  transform-origin: left;
+  border-radius: 999px;
+  background: var(--blue);
+  content: '';
+  transition: transform 450ms ease-out;
+}
+
+.about-section.is-visible .section-heading h2::after {
+  transform: scaleX(1);
+}
+
+.about-reveal-item {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 500ms ease-out, transform 500ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.about-section.is-visible .about-reveal-item {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.about-section.is-visible .about-grid .about-reveal-item:nth-child(1) {
+  transition-delay: 80ms;
+}
+
+.about-section.is-visible .about-grid .about-reveal-item:nth-child(2) {
+  transition-delay: 160ms;
+}
+
+.about-section.is-visible .about-grid .about-reveal-item:nth-child(3) {
+  transition-delay: 240ms;
 }
 
 .section-heading {
@@ -437,8 +525,35 @@ h3 {
 }
 
 .info-card {
+  position: relative;
   min-width: 0;
+  overflow: hidden;
   padding: 22px 21px;
+  transition: transform 220ms cubic-bezier(0.2, 0, 0, 1), border-color 220ms ease-out, box-shadow 220ms ease-out, background 220ms ease-out;
+}
+
+.info-card::before {
+  position: absolute;
+  top: 0;
+  right: 100%;
+  left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--blue), var(--blue-light));
+  content: '';
+  transition: right 240ms ease-out;
+}
+
+.about-grid .info-card:hover,
+.about-grid .info-card:focus-within {
+  transform: translateY(-5px);
+  border-color: rgba(78, 168, 245, 0.42);
+  background: linear-gradient(145deg, rgba(39, 49, 59, 0.96), rgba(28, 34, 41, 0.96));
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.25), 0 0 24px rgba(78, 168, 245, 0.08);
+}
+
+.about-grid .info-card:hover::before,
+.about-grid .info-card:focus-within::before {
+  right: 0;
 }
 
 .card-heading {
@@ -453,6 +568,12 @@ h3 {
   font-size: 17px;
   font-weight: 700;
   letter-spacing: -0.02em;
+  transition: color 180ms ease-out;
+}
+
+.about-grid .info-card:hover .card-heading h3,
+.about-grid .info-card:focus-within .card-heading h3 {
+  color: var(--blue-light);
 }
 
 .card-icon {
@@ -461,6 +582,14 @@ h3 {
   border: 1px solid rgba(78, 168, 245, 0.22);
   border-radius: 9px;
   background: var(--blue-dim);
+  transition: transform 220ms ease-out, border-color 220ms ease-out, background 220ms ease-out;
+}
+
+.about-grid .info-card:hover .card-icon,
+.about-grid .info-card:focus-within .card-icon {
+  transform: rotate(-6deg) scale(1.06);
+  border-color: rgba(78, 168, 245, 0.55);
+  background: rgba(78, 168, 245, 0.2);
 }
 
 .card-icon svg {
@@ -646,12 +775,14 @@ h3 {
 .project-card {
   min-width: 0;
   overflow: hidden;
-  transition: transform 180ms ease-out, border-color 180ms ease-out;
+  transition: transform 180ms ease-out, border-color 180ms ease-out, box-shadow 180ms ease-out;
 }
 
-.project-card:hover {
-  transform: translateY(-3px);
-  border-color: rgba(78, 168, 245, 0.38);
+.project-card:hover,
+.project-card:focus-within {
+  transform: translateY(-5px);
+  border-color: rgba(78, 168, 245, 0.55);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.32), 0 0 0 1px rgba(78, 168, 245, 0.12);
 }
 
 .project-image-wrap {
@@ -677,7 +808,17 @@ h3 {
 }
 
 .project-card:hover .project-image {
-  transform: scale(1.035);
+  transform: scale(1.055);
+  filter: brightness(1.07) saturate(1.1);
+}
+
+.project-caption h3 {
+  transition: color 180ms ease-out;
+}
+
+.project-card:hover .project-caption h3,
+.project-card:focus-within .project-caption h3 {
+  color: var(--blue-light);
 }
 
 .project-category {
@@ -768,6 +909,17 @@ h3 {
 .project-arrow svg {
   width: 15px;
   height: 15px;
+}
+
+.project-arrow {
+  transition: background 180ms ease-out, border-color 180ms ease-out, transform 180ms ease-out;
+}
+
+.project-card:hover .project-arrow,
+.project-card:focus-within .project-arrow {
+  transform: rotate(45deg);
+  border-color: rgba(78, 168, 245, 0.45);
+  background: var(--blue-dim);
 }
 
 .carousel-dots {
@@ -980,6 +1132,14 @@ textarea:focus-visible {
   to { transform: rotate(360deg); }
 }
 
+@keyframes hero-typing {
+  to { max-width: 13ch; }
+}
+
+@keyframes hero-caret {
+  50% { border-color: transparent; }
+}
+
 @media (max-width: 920px) {
   .hero {
     min-height: 510px;
@@ -1185,5 +1345,45 @@ textarea:focus-visible {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+
+  .hero h1 .typing-title {
+    max-width: none;
+    border-right: 0;
+    animation: none;
+  }
+
+  .project-card:hover,
+  .project-card:focus-within {
+    transform: none;
+  }
+
+  .project-card:hover .project-image,
+  .project-card:focus-within .project-image {
+    transform: none;
+    filter: none;
+  }
+
+  .about-reveal-item {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .about-grid .info-card:hover,
+  .about-grid .info-card:focus-within {
+    transform: none;
+  }
+
+  .about-grid .info-card:hover .card-icon,
+  .about-grid .info-card:focus-within .card-icon {
+    transform: none;
+  }
+
+  .hero-portrait:hover .portrait-frame,
+  .hero-portrait:hover .portrait-frame img,
+  .hero-portrait:hover .portrait-orbit-outer,
+  .hero-portrait:hover .portrait-note {
+    transform: none;
   }
 }

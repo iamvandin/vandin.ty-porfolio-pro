@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import App from './App';
 
 test('renders the portfolio sections and contact navigation', () => {
@@ -29,4 +29,39 @@ test('mobile navigation can be opened and closed', () => {
 
   fireEvent.click(screen.getByRole('button', { name: 'Close navigation menu' }));
   expect(screen.getByRole('button', { name: 'Open navigation menu' })).toHaveAttribute('aria-expanded', 'false');
+});
+
+test('about content reveals when the section enters the viewport', () => {
+  const originalObserver = window.IntersectionObserver;
+  let onIntersection;
+  const observe = jest.fn();
+  const disconnect = jest.fn();
+  let unmount;
+
+  window.IntersectionObserver = jest.fn((callback) => {
+    onIntersection = callback;
+    return { observe, disconnect };
+  });
+
+  try {
+    ({ unmount } = render(<App />));
+    const aboutSection = document.getElementById('about');
+
+    expect(aboutSection).not.toHaveClass('is-visible');
+    expect(observe).toHaveBeenCalledWith(aboutSection);
+
+    act(() => onIntersection([{ isIntersecting: true }]));
+    expect(aboutSection).toHaveClass('is-visible');
+
+    act(() => onIntersection([{ isIntersecting: false }]));
+    expect(aboutSection).not.toHaveClass('is-visible');
+
+    act(() => onIntersection([{ isIntersecting: true }]));
+    expect(aboutSection).toHaveClass('is-visible');
+  } finally {
+    unmount?.();
+    window.IntersectionObserver = originalObserver;
+  }
+
+  expect(disconnect).toHaveBeenCalled();
 });

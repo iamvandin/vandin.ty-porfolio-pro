@@ -1,11 +1,14 @@
 import Icon from './Icon';
+import portraitImage from '../assets/images/mlogo.jpg';
 
 function Hero() {
   return (
     <section className="hero section-wrap" id="home" aria-labelledby="hero-title">
       <div className="hero-copy">
         <p className="eyebrow hero-eyebrow"><span className="availability-dot" /> Hey there!</p>
-        <h1 id="hero-title">I’m <span>Ty Vandin</span></h1>
+        <h1 id="hero-title">
+          <span className="typing-title">I’m <span className="typing-name">Ty Vandin</span></span>
+        </h1>
         <p className="hero-description">
           IT Technician &amp; Systems Support Specialist — Hardware Diagnostics, Network Infrastructure &amp; Workstation Reliability.
         </p>
@@ -23,8 +26,8 @@ function Hero() {
         <div className="portrait-orbit portrait-orbit-inner" />
         <div className="portrait-frame">
           <img
-            src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=900&q=90"
-            alt="Portrait placeholder for Ty Vandin"
+            src={portraitImage}
+            alt="Ty Vandin"
             fetchPriority="high"
           />
         </div>
